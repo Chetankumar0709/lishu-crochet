@@ -40,3 +40,13 @@ The form submits to FormSubmit at `lishufloralcreation@gmail.com`. FormSubmit re
 4. Add a custom domain in Netlify if desired, update `SITE_URL`, and rebuild.
 
 After deployment, verify the form by completing FormSubmit's email confirmation, then submit a test enquiry. Submit the generated `sitemap.xml` in Google Search Console.
+
+## Google Analytics 4
+
+The site uses GA4 Measurement ID `G-9Q0ME94VM5`. The tag is loaded only after a visitor accepts analytics in the consent banner; a rejection is saved, and the footer's **Cookie preferences** button lets visitors change their choice. Accepted visits send page views, product `select_item` events, and `whatsapp_click` events with product details. No contact form fields or WhatsApp message text are sent to Analytics.
+
+To attribute Instagram bio traffic, use this link in the Instagram profile:
+
+`https://lishu-floral-creations.pages.dev/?utm_source=instagram&utm_medium=social&utm_campaign=profile`
+
+In GA4, check **Reports → Realtime** after accepting analytics on the deployed site. The initial GA4 tag setup may take time before other reports are populated.
