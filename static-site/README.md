@@ -21,7 +21,7 @@ Use the final public site URL for `SITE_URL`. The default is the Cloudflare Page
 
 ## Contact form
 
-The form submits to FormSubmit at `lishufloralcreations@gmail.com`. FormSubmit requires the recipient to verify the first activation email before submissions are delivered. The form service is an external processor; this is disclosed in the privacy policy.
+The form submits to FormSubmit at `lishufloralcreation@gmail.com`. FormSubmit requires the recipient to verify the first activation email before submissions are delivered. The form service is an external processor; this is disclosed in the privacy policy.
 
 ## Cloudflare Pages
 

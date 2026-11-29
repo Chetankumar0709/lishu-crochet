@@ -229,9 +229,11 @@ def main():
     for filename in ("privacy-policy.html", "terms.html"):
         page = ROOT / filename
         content = page.read_text(encoding="utf-8")
-        content = content.replace(
-            "lishufloralcreations@gmail.com",
-            html.escape(site["email"]),
+        email = html.escape(site["email"])
+        content = re.sub(
+            r'href="mailto:[^"]+">[^<]+</a>',
+            lambda _: f'href="mailto:{email}">{email}</a>',
+            content,
         )
         content = re.sub(
             r'(<link rel="canonical" href=")[^"]*(">)',
