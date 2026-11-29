@@ -29,9 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
       window.gtag = window.gtag || function () {
         window.dataLayer.push(arguments);
       };
-      window.gtag("consent", "default", { analytics_storage: "denied" });
       window.gtag("js", new Date());
-      window.gtag("consent", "update", { analytics_storage: "granted" });
       window.gtag("config", measurementId, {
         allow_google_signals: false,
         allow_ad_personalization_signals: false
