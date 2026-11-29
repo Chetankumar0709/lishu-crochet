@@ -1,0 +1,54 @@
+[
+  {
+    "name": "Custom Floral Keepsake",
+    "slug": "custom-floral-keepsake",
+    "category": "Custom Arrangements",
+    "description": "A personalised handmade floral gift designed around your occasion.",
+    "price": "Price varies by customization",
+    "price_value": null,
+    "image": "assets/images/IMG_20261121_084449.webp",
+    "image_640": "assets/images/IMG_20261121_084449-640.webp",
+    "image_width": 1280,
+    "image_height": 2199,
+    "whatsapp_message": "Hello, I would like to order: Custom Floral Keepsake"
+  },
+  {
+    "name": "Garden Crochet Basket",
+    "slug": "garden-crochet-basket",
+    "category": "Crochet Gifts",
+    "description": "A charming handcrafted basket filled with floral crochet details.",
+    "price": "₹199",
+    "price_value": "199.00",
+    "image": "assets/images/IMG_20261121_084742.webp",
+    "image_640": "assets/images/IMG_20261121_084742-640.webp",
+    "image_width": 1280,
+    "image_height": 2849,
+    "whatsapp_message": "Hello, I would like to order: Garden Crochet Basket"
+  },
+  {
+    "name": "Pastel Bloom Pot",
+    "slug": "pastel-bloom-pot",
+    "category": "Flower Pots",
+    "description": "A cheerful decorative flower pot with lasting pastel blooms.",
+    "price": "₹149",
+    "price_value": "149.00",
+    "image": "assets/images/IMG_20261121_084613.webp",
+    "image_640": "assets/images/IMG_20261121_084613-640.webp",
+    "image_width": 1280,
+    "image_height": 2849,
+    "whatsapp_message": "Hello, I would like to order: Pastel Bloom Pot"
+  },
+  {
+    "name": "Blush Rose Bouquet",
+    "slug": "blush-rose-bouquet",
+    "category": "Bouquets",
+    "description": "A soft, romantic bouquet of handmade crochet roses in blush and cream tones.",
+    "price": "₹399",
+    "price_value": "399.00",
+    "image": "assets/images/IMG_20261121_084449.webp",
+    "image_640": "assets/images/IMG_20261121_084449-640.webp",
+    "image_width": 1280,
+    "image_height": 2199,
+    "whatsapp_message": "Hello, I would like to order: Blush Rose Bouquet"
+  }
+]

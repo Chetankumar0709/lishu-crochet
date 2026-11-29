@@ -1,0 +1,42 @@
+# Lishu Floral Creations - Static Site
+
+This folder is the complete static website to publish. It uses local HTML, CSS, JavaScript, WebP images, and JSON data; no application server is needed.
+
+## Local preview
+
+Open `index.html` directly, or serve this folder locally:
+
+```powershell
+python -m http.server 8000 --directory static-site
+```
+
+Then open http://127.0.0.1:8000. `products.json` is the product catalogue source and `site.json` contains the public contact details, WhatsApp number, and category list. After editing either JSON file, rebuild the HTML and sitemap:
+
+```powershell
+$env:SITE_URL = "https://lishu-floral-creations.pages.dev"
+python static-site/build_static.py
+```
+
+Use the final public site URL for `SITE_URL`. The default is the Cloudflare Pages project URL shown above; for Netlify, replace it with the URL assigned to the site. The build script uses only the Python standard library.
+
+## Contact form
+
+The form submits to FormSubmit at `lishufloralcreations@gmail.com`. FormSubmit requires the recipient to verify the first activation email before submissions are delivered. The form service is an external processor; this is disclosed in the privacy policy.
+
+## Cloudflare Pages
+
+1. Push the `migration/static-site` branch to GitHub.
+2. In Cloudflare, create a Pages project and connect the repository.
+3. Set the production branch to `migration/static-site` and the project root to `static-site`.
+4. Publish the prebuilt files with no build command and `.` as the output directory.
+5. After Cloudflare assigns the project URL, set `SITE_URL` to that URL and run the build script locally; commit and push the regenerated sitemap, robots file, and canonical/structured-data metadata.
+6. Add a custom domain in Pages if desired, then set `SITE_URL` to that domain and rebuild.
+
+## Netlify
+
+1. Push the `migration/static-site` branch to GitHub and import it into Netlify.
+2. Set the base directory to `static-site`, leave the build command empty, and set the publish directory to `.`.
+3. Deploy, copy the assigned `*.netlify.app` URL into `SITE_URL`, run the build script, and push the regenerated metadata.
+4. Add a custom domain in Netlify if desired, update `SITE_URL`, and rebuild.
+
+After deployment, verify the form by completing FormSubmit's email confirmation, then submit a test enquiry. Submit the generated `sitemap.xml` in Google Search Console.
