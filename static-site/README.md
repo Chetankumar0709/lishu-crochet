@@ -19,6 +19,41 @@ python static-site/build_static.py
 
 Use the final public site URL for `SITE_URL`. The default is the Cloudflare Pages project URL shown above; for Netlify, replace it with the URL assigned to the site. The build script uses only the Python standard library.
 
+## Add or update a product
+
+The site publishes prebuilt HTML. Cloudflare Pages does not run the Python generator, so changing only `products.json` and pushing it will redeploy the site but will not update the visible product cards. Rebuild the generated files before pushing:
+
+1. Add the product's full-size WebP image and a 640-pixel-wide WebP image under `static-site/assets/images/`.
+2. Add a product object to the array in `products.json`. Use a unique lowercase, hyphenated `slug`; an existing category from `site.json`; both image paths; the full-size image's actual `image_width` and `image_height`; and a WhatsApp prefilled message. Set `price_value` to a decimal string such as `"299.00"`, or `null` for a variable price.
+
+   Example:
+
+   ```json
+   {
+     "name": "New Bouquet",
+     "slug": "new-bouquet",
+     "category": "Bouquets",
+     "description": "A handmade bouquet for a special occasion.",
+     "price": "₹299",
+     "price_value": "299.00",
+     "image": "assets/images/new-bouquet.webp",
+     "image_640": "assets/images/new-bouquet-640.webp",
+     "image_width": 1280,
+     "image_height": 1920,
+     "whatsapp_message": "Hello, I would like to order: New Bouquet"
+   }
+   ```
+
+3. From the repository root, regenerate the product cards, structured data, and sitemap:
+
+   ```powershell
+   $env:SITE_URL = "https://lishu-floral-creations.pages.dev"
+   python static-site/build_static.py
+   ```
+
+4. Preview `static-site/index.html` locally and check the new image and WhatsApp link.
+5. Commit and push the source images, `products.json`, and generated `index.html` and `sitemap.xml` to `migration/static-site`. Cloudflare Pages redeploys automatically after the push.
+
 ## Contact form
 
 The form submits to FormSubmit at `lishufloralcreation@gmail.com`. FormSubmit requires the recipient to verify the first activation email before submissions are delivered. The form service is an external processor; this is disclosed in the privacy policy.
